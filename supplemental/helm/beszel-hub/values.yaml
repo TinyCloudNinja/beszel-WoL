@@ -5,6 +5,12 @@
 # -- The number of replicas
 replicaCount: 1
 
+# -- Deployment strategy. Forced to Recreate when hostNetwork is true.
+strategyType: RollingUpdate
+# -- Only used with RollingUpdate
+maxSurge: 25%
+maxUnavailable: 25%
+
 image:
   repository: henrygd/beszel
   pullPolicy: IfNotPresent
@@ -138,7 +144,8 @@ persistentVolumeClaim:
 # -- hostname of pod
 hostname: ""
 
-# -- should the container use host network
+# -- Use the node's network namespace. Required for Wake-on-LAN, because magic packets are
+# broadcast on the LAN and do not leave the pod network. Pods then use the host's ports.
 hostNetwork: "false"
 
 nodeSelector: {}
