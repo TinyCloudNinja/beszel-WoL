@@ -22,6 +22,7 @@ It has a friendly web interface, simple configuration, and is ready to use out o
 - **Multi-user**: Users manage their own systems. Admins can share systems across users.
 - **OAuth / OIDC**: Supports many OAuth2 providers. Password auth can be disabled.
 - **Automatic backups**: Save to and restore from disk or S3-compatible storage.
+- **Wake-on-LAN**: Wake systems from the dashboard or on a recurring schedule. See the [Helm chart notes](supplemental/helm/beszel-hub/README.md#wake-on-lan-raspberry-pi-and-home-labs) for Kubernetes setup.
 <!-- - **REST API**: Use or update your data in your own scripts and applications. -->
 
 ## Architecture

@@ -185,6 +185,8 @@ func (h *Hub) registerApiRoutes(se *core.ServeEvent) error {
 	}
 	// send test notification
 	apiAuth.POST("/test-notification", h.SendTestNotification)
+	// send Wake-on-LAN magic packet to a system
+	apiAuth.POST("/wol", h.sendWol).BindFunc(excludeReadOnlyRole)
 	// heartbeat status and test
 	apiAuth.GET("/heartbeat-status", h.getHeartbeatStatus).BindFunc(requireAdminRole)
 	apiAuth.POST("/test-heartbeat", h.testHeartbeat).BindFunc(requireAdminRole)

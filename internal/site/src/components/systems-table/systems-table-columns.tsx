@@ -42,6 +42,7 @@ import { connectedWiFi, strongestWiFi, strongestWiFiSignal, wifiSignalState } fr
 import type { SystemRecord, WiFi } from "@/types"
 import { SystemDialog } from "../add-system"
 import AlertButton from "../alerts/alert-button"
+import { WolButton } from "../wol/wol-button"
 import { $router, Link } from "../router"
 import {
 	AlertDialog,
@@ -560,6 +561,7 @@ export function SystemsTableColumns(viewMode: "table" | "grid"): ColumnDef<Syste
 			size: 50,
 			cell: ({ row }) => (
 				<div className="relative z-10 flex justify-end items-center gap-1 -ms-3">
+					<WolButton system={row.original} />
 					<AlertButton system={row.original} />
 					<ActionsButton system={row.original} />
 				</div>

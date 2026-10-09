@@ -52,6 +52,7 @@ Key configuration options in `values.yaml`:
 | `service.port` | `8090` | Service port |
 | `persistentVolumeClaim.enabled` | `true` | Enable persistent volume |
 | `persistentVolumeClaim.size` | `500Mi` | PVC size |
+| `hostNetwork` | `"false"` | Use the host network. Required for Wake-on-LAN |
 
 ### Installation with Custom Values
 
@@ -219,6 +220,27 @@ resources:
     cpu: 100m
     memory: 128Mi
 ```
+
+### Wake-on-LAN (Raspberry Pi and home labs)
+
+Wake-on-LAN sends a magic packet as a UDP broadcast on the hub's LAN. Pod networks don't forward broadcasts, so the hub must use the host network:
+
+```yaml
+# wol-values.yaml
+hostNetwork: true
+```
+
+With `hostNetwork: true` the chart automatically uses the `Recreate` strategy (two pods cannot bind the same host port) and `dnsPolicy: ClusterFirstWithHostNet`.
+
+Requirements:
+
+- The hub's node must be on the same L2 network as the systems you want to wake. Routers don't forward broadcasts, so a hub on another VLAN or subnet can't wake them.
+- Wake-on-LAN must be enabled on the target: in BIOS/UEFI, and in the OS for the NIC (for example `ethtool -s eth0 wol g`, made persistent).
+- Keep `replicaCount: 1`. Scheduled wakes run from the cron job on each hub replica, so more than one replica would send duplicate packets.
+
+Each system then gets a MAC address and an optional broadcast address (default `255.255.255.255`) in the Wake-on-LAN dialog, opened with the power button next to the system. Schedules run in the time zone of the browser that saved them.
+
+Raspberry Pi images: the `henrygd/beszel` image is published for `linux/arm64` and `linux/arm/v7` (and `linux/arm/v6`), so it runs on Pi 3, 4, 5 and Zero 2 W running a 64-bit or 32-bit OS, as well as on k3s clusters on those boards.
 
 ## Managing Beszel Hub
 

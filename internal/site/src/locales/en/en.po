@@ -237,13 +237,13 @@ msgstr "Are you sure?"
 msgid "Automatic copy requires a secure context."
 msgstr "Automatic copy requires a secure context."
 
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
+#. Package version available to install
+#: src/components/routes/system/package-updates-table.tsx
 msgid "Available"
 msgstr "Available"
 
-#. Package version available to install
-#: src/components/routes/system/package-updates-table.tsx
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
 msgid "Available"
 msgstr "Available"
 
@@ -362,6 +362,10 @@ msgstr "Bits (Kbps, Mbps, Gbps)"
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Boot state"
 msgstr "Boot state"
+
+#: src/components/wol/wol-button.tsx
+msgid "Broadcast"
+msgstr "Broadcast"
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -927,6 +931,8 @@ msgstr "Ephemeral"
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
 #: src/components/systemd-table/systemd-table.tsx
+#: src/components/wol/wol-button.tsx
+#: src/components/wol/wol-button.tsx
 msgid "Error"
 msgstr "Error"
 
@@ -1179,6 +1185,10 @@ msgstr "Idle"
 msgid "If you've lost the password to your admin account, you may reset it using the following command."
 msgstr "If you've lost the password to your admin account, you may reset it using the following command."
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Ignore TLS certificate errors"
+msgstr "Ignore TLS certificate errors"
+
 #: src/components/containers-table/containers-table-columns.tsx
 msgctxt "Docker image"
 msgid "Image"
@@ -1208,9 +1218,18 @@ msgstr "Interval (seconds)"
 msgid "Invalid email address."
 msgstr "Invalid email address."
 
+#: src/components/wol/wol-button.tsx
+msgid "IPv4 address, e.g. 192.168.1.255. Leave empty for 255.255.255.255"
+msgstr "IPv4 address, e.g. 192.168.1.255. Leave empty for 255.255.255.255"
+
 #: src/components/routes/settings/general.tsx
 msgid "Language"
 msgstr "Language"
+
+#. placeholder {0}: formatShortDate(system.wolLastRun)
+#: src/components/wol/wol-button.tsx
+msgid "Last wake signal: {0}"
+msgstr "Last wake signal: {0}"
 
 #: src/components/systems-table/systems-table.tsx
 msgid "Layout"
@@ -1293,6 +1312,14 @@ msgstr "Loss"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Loss 1h"
 msgstr "Loss 1h"
+
+#: src/components/wol/wol-button.tsx
+msgid "MAC address"
+msgstr "MAC address"
+
+#: src/components/wol/wol-button.tsx
+msgid "Magic packet sent to {sentMac}"
+msgstr "Magic packet sent to {sentMac}"
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Main PID"
@@ -1862,6 +1889,10 @@ msgstr "S.M.A.R.T. Details"
 msgid "S.M.A.R.T. Self-Test"
 msgstr "S.M.A.R.T. Self-Test"
 
+#: src/components/wol/wol-button.tsx
+msgid "Save"
+msgstr "Save"
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Save {foo}"
 msgstr "Save {foo}"
@@ -1869,6 +1900,10 @@ msgstr "Save {foo}"
 #: src/components/routes/settings/notifications.tsx
 msgid "Save address using enter key or comma. Leave blank to disable email notifications."
 msgstr "Save address using enter key or comma. Leave blank to disable email notifications."
+
+#: src/components/wol/wol-button.tsx
+msgid "Save changes before sending"
+msgstr "Save changes before sending"
 
 #: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/notifications.tsx
@@ -1958,6 +1993,10 @@ msgstr "Select systems"
 msgid "Select targets"
 msgstr "Select targets"
 
+#: src/components/wol/wol-button.tsx
+msgid "Send a magic packet to wake this system. The hub must be on the same network segment as the system."
+msgstr "Send a magic packet to wake this system. The hub must be on the same network segment as the system."
+
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Send a single heartbeat ping to verify your endpoint is working."
 msgstr "Send a single heartbeat ping to verify your endpoint is working."
@@ -1969,6 +2008,10 @@ msgstr "Send periodic outbound pings to an external monitoring service so you ca
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Send test heartbeat"
 msgstr "Send test heartbeat"
+
+#: src/components/wol/wol-button.tsx
+msgid "Send wake signal"
+msgstr "Send wake signal"
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Sent"
@@ -2021,6 +2064,10 @@ msgstr "Sign in"
 #: src/components/routes/system/charts/wifi-chart.tsx
 msgid "Signal strength of connected Wi-Fi interfaces"
 msgstr "Signal strength of connected Wi-Fi interfaces"
+
+#: src/components/wol/wol-button.tsx
+msgid "Six hex pairs, e.g. AA:BB:CC:DD:EE:FF"
+msgstr "Six hex pairs, e.g. AA:BB:CC:DD:EE:FF"
 
 #: src/components/command-palette.tsx
 msgid "SMTP settings"
@@ -2187,9 +2234,17 @@ msgstr "Throughput of {extraFsName}"
 msgid "Throughput of storage pool {displayName}"
 msgstr "Throughput of storage pool {displayName}"
 
+#: src/components/wol/wol-button.tsx
+msgid "Time"
+msgstr "Time"
+
 #: src/components/routes/settings/general.tsx
 msgid "Time format"
 msgstr "Time format"
+
+#: src/components/wol/wol-button.tsx
+msgid "Time zone: {timeZone}"
+msgstr "Time zone: {timeZone}"
 
 #: src/components/routes/settings/notifications.tsx
 msgid "To email(s)"
@@ -2408,6 +2463,10 @@ msgstr "Usage"
 msgid "Usage of storage pool {displayName}"
 msgstr "Usage of storage pool {displayName}"
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Use for self-signed certificates."
+msgstr "Use for self-signed certificates."
+
 #: src/components/routes/system/charts/memory-charts.tsx
 #: src/components/routes/system/charts/memory-charts.tsx
 #: src/components/routes/system/storage-pools-table.tsx
@@ -2458,9 +2517,32 @@ msgstr "View your 200 most recent alerts."
 msgid "Visible Fields"
 msgstr "Visible Fields"
 
+#: src/components/charts/chart-no-values.tsx
 #: src/components/routes/system/chart-card.tsx
 msgid "Waiting for enough records to display"
 msgstr "Waiting for enough records to display"
+
+#: src/components/wol/wol-button.tsx
+msgid "Wake on schedule"
+msgstr "Wake on schedule"
+
+#: src/components/wol/wol-button.tsx
+msgid "Wake signal sent"
+msgstr "Wake signal sent"
+
+#: src/components/wol/wol-button.tsx
+#: src/components/wol/wol-button.tsx
+msgid "Wake-on-LAN"
+msgstr "Wake-on-LAN"
+
+#: src/components/wol/wol-button.tsx
+msgid "Wake-on-LAN settings saved"
+msgstr "Wake-on-LAN settings saved"
+
+#. placeholder {0}: system.name
+#: src/components/wol/wol-button.tsx
+msgid "Wake-on-LAN: {0}"
+msgstr "Wake-on-LAN: {0}"
 
 #: src/components/routes/settings/general.tsx
 msgid "Want to help improve our translations? Check <0>Crowdin</0> for details."

@@ -10,6 +10,7 @@ import (
 	"os"
 	"path"
 	"strings"
+	"time"
 
 	"github.com/henrygd/beszel/internal/alerts"
 	"github.com/henrygd/beszel/internal/hub/config"
@@ -111,6 +112,7 @@ func (h *Hub) StartHub() error {
 	h.App.OnRecordCreate("user_settings").BindFunc(h.um.InitializeUserSettings)
 
 	bindNetworkMonitorsEvents(h)
+	bindWolEvents(h)
 
 	pb, ok := h.App.(*pocketbase.PocketBase)
 	if !ok {
@@ -145,6 +147,8 @@ func (h *Hub) registerCronJobs(_ *core.ServeEvent) error {
 	h.Cron().MustAdd("delete old records", "8 * * * *", h.rm.DeleteOldRecords)
 	// create longer records every 10 minutes
 	h.Cron().MustAdd("create longer records", "*/10 * * * *", h.rm.CreateLongerRecords)
+	// send Wake-on-LAN packets for systems whose wake schedule is due
+	h.Cron().MustAdd("wake on lan schedules", "* * * * *", func() { h.runWolSchedules(time.Now()) })
 	return nil
 }
 
