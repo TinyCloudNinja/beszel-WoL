@@ -242,15 +242,15 @@ msgstr "Emin misiniz?"
 msgid "Automatic copy requires a secure context."
 msgstr "Otomatik kopyalama güvenli bir bağlam gerektirir."
 
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
-msgid "Available"
-msgstr "Kullanılabilir"
-
 #. Package version available to install
 #: src/components/routes/system/package-updates-table.tsx
 msgid "Available"
 msgstr "Mevcut"
+
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
+msgid "Available"
+msgstr "Kullanılabilir"
 
 #: src/components/routes/system/chart-card.tsx
 msgid "Average"
@@ -367,6 +367,10 @@ msgstr "Bit (Kbps, Mbps, Gbps)"
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Boot state"
 msgstr "Önyükleme durumu"
+
+#: src/components/wol/wol-button.tsx
+msgid "Broadcast"
+msgstr ""
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -932,6 +936,8 @@ msgstr "Geçici"
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
 #: src/components/systemd-table/systemd-table.tsx
+#: src/components/wol/wol-button.tsx
+#: src/components/wol/wol-button.tsx
 msgid "Error"
 msgstr "Hata"
 
@@ -1184,6 +1190,10 @@ msgstr "Boşta"
 msgid "If you've lost the password to your admin account, you may reset it using the following command."
 msgstr "Yönetici hesabınızın şifresini kaybettiyseniz, aşağıdaki komutu kullanarak sıfırlayabilirsiniz."
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Ignore TLS certificate errors"
+msgstr ""
+
 #: src/components/containers-table/containers-table-columns.tsx
 msgctxt "Docker image"
 msgid "Image"
@@ -1213,9 +1223,18 @@ msgstr "Aralık (saniye)"
 msgid "Invalid email address."
 msgstr "Geçersiz e-posta adresi."
 
+#: src/components/wol/wol-button.tsx
+msgid "IPv4 address, e.g. 192.168.1.255. Leave empty for 255.255.255.255"
+msgstr ""
+
 #: src/components/routes/settings/general.tsx
 msgid "Language"
 msgstr "Dil"
+
+#. placeholder {0}: formatShortDate(system.wolLastRun)
+#: src/components/wol/wol-button.tsx
+msgid "Last wake signal: {0}"
+msgstr ""
 
 #: src/components/systems-table/systems-table.tsx
 msgid "Layout"
@@ -1298,6 +1317,14 @@ msgstr "Kayıp"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Loss 1h"
 msgstr "1 saat kaybı"
+
+#: src/components/wol/wol-button.tsx
+msgid "MAC address"
+msgstr ""
+
+#: src/components/wol/wol-button.tsx
+msgid "Magic packet sent to {sentMac}"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Main PID"
@@ -1867,6 +1894,10 @@ msgstr "S.M.A.R.T. Ayrıntıları"
 msgid "S.M.A.R.T. Self-Test"
 msgstr "S.M.A.R.T. Kendiliğinden Test"
 
+#: src/components/wol/wol-button.tsx
+msgid "Save"
+msgstr ""
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Save {foo}"
 msgstr "{foo} Kaydet"
@@ -1874,6 +1905,10 @@ msgstr "{foo} Kaydet"
 #: src/components/routes/settings/notifications.tsx
 msgid "Save address using enter key or comma. Leave blank to disable email notifications."
 msgstr "Adresleri enter tuşu veya virgül ile kaydedin. E-posta bildirimlerini devre dışı bırakmak için boş bırakın."
+
+#: src/components/wol/wol-button.tsx
+msgid "Save changes before sending"
+msgstr ""
 
 #: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/notifications.tsx
@@ -1963,6 +1998,10 @@ msgstr "Sistemleri seç"
 msgid "Select targets"
 msgstr "Hedef seç"
 
+#: src/components/wol/wol-button.tsx
+msgid "Send a magic packet to wake this system. The hub must be on the same network segment as the system."
+msgstr ""
+
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Send a single heartbeat ping to verify your endpoint is working."
 msgstr "Uç noktanızın çalıştığını doğrulamak için tek bir heartbeat ping'i gönderin."
@@ -1974,6 +2013,10 @@ msgstr "Beszel'i internete maruz bırakmadan izleyebilmeniz için harici bir izl
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Send test heartbeat"
 msgstr "Test heartbeat gönder"
+
+#: src/components/wol/wol-button.tsx
+msgid "Send wake signal"
+msgstr ""
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Sent"
@@ -2026,6 +2069,10 @@ msgstr "Giriş yap"
 #: src/components/routes/system/charts/wifi-chart.tsx
 msgid "Signal strength of connected Wi-Fi interfaces"
 msgstr "Bağlı Wi-Fi arayüzlerinin sinyal gücü"
+
+#: src/components/wol/wol-button.tsx
+msgid "Six hex pairs, e.g. AA:BB:CC:DD:EE:FF"
+msgstr ""
 
 #: src/components/command-palette.tsx
 msgid "SMTP settings"
@@ -2192,9 +2239,17 @@ msgstr "{extraFsName} verimliliği"
 msgid "Throughput of storage pool {displayName}"
 msgstr "Depolama pool'u {displayName} veri aktarım hızı"
 
+#: src/components/wol/wol-button.tsx
+msgid "Time"
+msgstr ""
+
 #: src/components/routes/settings/general.tsx
 msgid "Time format"
 msgstr "Zaman formatı"
+
+#: src/components/wol/wol-button.tsx
+msgid "Time zone: {timeZone}"
+msgstr ""
 
 #: src/components/routes/settings/notifications.tsx
 msgid "To email(s)"
@@ -2413,6 +2468,10 @@ msgstr "Kullanım"
 msgid "Usage of storage pool {displayName}"
 msgstr "Depolama pool'u {displayName} kullanımı"
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Use for self-signed certificates."
+msgstr ""
+
 #: src/components/routes/system/charts/memory-charts.tsx
 #: src/components/routes/system/charts/memory-charts.tsx
 #: src/components/routes/system/storage-pools-table.tsx
@@ -2463,9 +2522,32 @@ msgstr "En son 200 uyarınızı görüntüleyin."
 msgid "Visible Fields"
 msgstr "Görünür Alanlar"
 
+#: src/components/charts/chart-no-values.tsx
 #: src/components/routes/system/chart-card.tsx
 msgid "Waiting for enough records to display"
 msgstr "Görüntülemek için yeterli kayıt bekleniyor"
+
+#: src/components/wol/wol-button.tsx
+msgid "Wake on schedule"
+msgstr ""
+
+#: src/components/wol/wol-button.tsx
+msgid "Wake signal sent"
+msgstr ""
+
+#: src/components/wol/wol-button.tsx
+#: src/components/wol/wol-button.tsx
+msgid "Wake-on-LAN"
+msgstr ""
+
+#: src/components/wol/wol-button.tsx
+msgid "Wake-on-LAN settings saved"
+msgstr ""
+
+#. placeholder {0}: system.name
+#: src/components/wol/wol-button.tsx
+msgid "Wake-on-LAN: {0}"
+msgstr ""
 
 #: src/components/routes/settings/general.tsx
 msgid "Want to help improve our translations? Check <0>Crowdin</0> for details."

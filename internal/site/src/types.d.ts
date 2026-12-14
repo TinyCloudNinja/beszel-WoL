@@ -31,6 +31,21 @@ export interface SystemRecord extends RecordModel {
 	info: SystemInfo
 	v: string
 	updated: string
+	/** Wake-on-LAN MAC address, e.g. AA:BB:CC:DD:EE:FF */
+	wolMac?: string
+	/** Wake-on-LAN broadcast address. Empty uses 255.255.255.255 */
+	wolBroadcast?: string
+	wolSchedule?: WolSchedule | null
+	/** Time of the last magic packet sent to this system */
+	wolLastRun?: string
+}
+
+/** Recurring Wake-on-LAN schedule. Time is HH:MM in tz, days are 0 (Sunday) to 6 (Saturday). */
+export interface WolSchedule {
+	enabled: boolean
+	time: string
+	days: number[]
+	tz: string
 }
 
 export interface WiFi {

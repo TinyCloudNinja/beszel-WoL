@@ -1,3 +1,8 @@
+{{- /* Two pods cannot bind the same host port, so hostNetwork always uses Recreate. */}}
+{{- $strategyType := .Values.strategyType }}
+{{- if eq (toString .Values.hostNetwork) "true" }}
+{{- $strategyType = "Recreate" }}
+{{- end }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -7,8 +12,8 @@ metadata:
 spec:
   replicas: {{ .Values.replicaCount }}
   strategy:
-    type: {{ .Values.strategyType }}
-    {{- if eq .Values.strategyType "RollingUpdate" }}
+    type: {{ $strategyType }}
+    {{- if eq $strategyType "RollingUpdate" }}
     rollingUpdate:
       maxSurge: {{ .Values.maxSurge }}
       maxUnavailable: {{ .Values.maxUnavailable }}
@@ -38,6 +43,10 @@ spec:
       {{- end }}
       hostname: {{ .Values.hostname }}
       hostNetwork: {{ .Values.hostNetwork }}
+      {{- if eq (toString .Values.hostNetwork) "true" }}
+      # keep cluster DNS working when using the host network
+      dnsPolicy: ClusterFirstWithHostNet
+      {{- end }}
       containers:
         - name: {{ .Chart.Name }}
           {{- with .Values.securityContext }}

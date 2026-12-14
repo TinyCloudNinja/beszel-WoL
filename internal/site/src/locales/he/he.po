@@ -242,13 +242,13 @@ msgstr "האם אתה בטוח?"
 msgid "Automatic copy requires a secure context."
 msgstr "העתקה אוטומטית דורשת הקשר מאובטח."
 
-#: src/components/routes/system/storage-pools-table.tsx
-msgctxt "Disk space available"
+#. Package version available to install
+#: src/components/routes/system/package-updates-table.tsx
 msgid "Available"
 msgstr "זמין"
 
-#. Package version available to install
-#: src/components/routes/system/package-updates-table.tsx
+#: src/components/routes/system/storage-pools-table.tsx
+msgctxt "Disk space available"
 msgid "Available"
 msgstr "זמין"
 
@@ -367,6 +367,10 @@ msgstr "ביטים (Kbps, Mbps, Gbps)"
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Boot state"
 msgstr "מצב אתחול"
+
+#: src/components/wol/wol-button.tsx
+msgid "Broadcast"
+msgstr ""
 
 #: src/components/network-monitors-table/monitor-dialog.tsx
 #: src/components/network-monitors-table/monitor-dialog.tsx
@@ -932,6 +936,8 @@ msgstr "זמני"
 #: src/components/routes/settings/quiet-hours.tsx
 #: src/components/routes/settings/tokens-fingerprints.tsx
 #: src/components/systemd-table/systemd-table.tsx
+#: src/components/wol/wol-button.tsx
+#: src/components/wol/wol-button.tsx
 msgid "Error"
 msgstr "שגיאה"
 
@@ -1184,6 +1190,10 @@ msgstr "לא פעיל"
 msgid "If you've lost the password to your admin account, you may reset it using the following command."
 msgstr "אם איבדת את הסיסמה לחשבון המנהל שלך, תוכל לאפס אותה באמצעות הפקודה הבאה."
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Ignore TLS certificate errors"
+msgstr ""
+
 #: src/components/containers-table/containers-table-columns.tsx
 msgctxt "Docker image"
 msgid "Image"
@@ -1213,9 +1223,18 @@ msgstr "מרווח (שניות)"
 msgid "Invalid email address."
 msgstr "כתובת אימייל לא תקינה."
 
+#: src/components/wol/wol-button.tsx
+msgid "IPv4 address, e.g. 192.168.1.255. Leave empty for 255.255.255.255"
+msgstr ""
+
 #: src/components/routes/settings/general.tsx
 msgid "Language"
 msgstr "שפה"
+
+#. placeholder {0}: formatShortDate(system.wolLastRun)
+#: src/components/wol/wol-button.tsx
+msgid "Last wake signal: {0}"
+msgstr ""
 
 #: src/components/systems-table/systems-table.tsx
 msgid "Layout"
@@ -1298,6 +1317,14 @@ msgstr "אובדן"
 #: src/components/network-monitors-table/network-monitors-columns.tsx
 msgid "Loss 1h"
 msgstr "אובדן שעה אחת"
+
+#: src/components/wol/wol-button.tsx
+msgid "MAC address"
+msgstr ""
+
+#: src/components/wol/wol-button.tsx
+msgid "Magic packet sent to {sentMac}"
+msgstr ""
 
 #: src/components/systemd-table/systemd-table.tsx
 msgid "Main PID"
@@ -1867,6 +1894,10 @@ msgstr "פרטי S.M.A.R.T."
 msgid "S.M.A.R.T. Self-Test"
 msgstr "בדיקה עצמית S.M.A.R.T."
 
+#: src/components/wol/wol-button.tsx
+msgid "Save"
+msgstr ""
+
 #: src/components/network-monitors-table/monitor-dialog.tsx
 msgid "Save {foo}"
 msgstr "שמור {foo}"
@@ -1874,6 +1905,10 @@ msgstr "שמור {foo}"
 #: src/components/routes/settings/notifications.tsx
 msgid "Save address using enter key or comma. Leave blank to disable email notifications."
 msgstr "שמור כתובת באמצעות מקש enter או פסיק. השאר ריק כדי להשבית התראות אימייל."
+
+#: src/components/wol/wol-button.tsx
+msgid "Save changes before sending"
+msgstr ""
 
 #: src/components/routes/settings/general.tsx
 #: src/components/routes/settings/notifications.tsx
@@ -1963,6 +1998,10 @@ msgstr "בחר מערכות"
 msgid "Select targets"
 msgstr "בחר יעדים"
 
+#: src/components/wol/wol-button.tsx
+msgid "Send a magic packet to wake this system. The hub must be on the same network segment as the system."
+msgstr ""
+
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Send a single heartbeat ping to verify your endpoint is working."
 msgstr "שלח פינג פעימת לב בודד כדי לוודא שנקודת הקצה שלך עובדת."
@@ -1974,6 +2013,10 @@ msgstr "שלח פינגים יוצאים תקופתיים לשירות ניטו�
 #: src/components/routes/settings/heartbeat.tsx
 msgid "Send test heartbeat"
 msgstr "שליחת דופק לבדיקה"
+
+#: src/components/wol/wol-button.tsx
+msgid "Send wake signal"
+msgstr ""
 
 #: src/components/routes/system/charts/network-charts.tsx
 msgid "Sent"
@@ -2026,6 +2069,10 @@ msgstr "התחבר"
 #: src/components/routes/system/charts/wifi-chart.tsx
 msgid "Signal strength of connected Wi-Fi interfaces"
 msgstr "עוצמת האות של ממשקי Wi-Fi מחוברים"
+
+#: src/components/wol/wol-button.tsx
+msgid "Six hex pairs, e.g. AA:BB:CC:DD:EE:FF"
+msgstr ""
 
 #: src/components/command-palette.tsx
 msgid "SMTP settings"
@@ -2192,9 +2239,17 @@ msgstr "תפוקה של {extraFsName}"
 msgid "Throughput of storage pool {displayName}"
 msgstr "תפוקה של מאגר האחסון {displayName}"
 
+#: src/components/wol/wol-button.tsx
+msgid "Time"
+msgstr ""
+
 #: src/components/routes/settings/general.tsx
 msgid "Time format"
 msgstr "פורמט זמן"
+
+#: src/components/wol/wol-button.tsx
+msgid "Time zone: {timeZone}"
+msgstr ""
 
 #: src/components/routes/settings/notifications.tsx
 msgid "To email(s)"
@@ -2413,6 +2468,10 @@ msgstr "שימוש"
 msgid "Usage of storage pool {displayName}"
 msgstr "שימוש במאגר האחסון {displayName}"
 
+#: src/components/network-monitors-table/monitor-dialog.tsx
+msgid "Use for self-signed certificates."
+msgstr ""
+
 #: src/components/routes/system/charts/memory-charts.tsx
 #: src/components/routes/system/charts/memory-charts.tsx
 #: src/components/routes/system/storage-pools-table.tsx
@@ -2463,9 +2522,32 @@ msgstr "צפה ב-200 ההתראות האחרונות שלך."
 msgid "Visible Fields"
 msgstr "שדות גלויים"
 
+#: src/components/charts/chart-no-values.tsx
 #: src/components/routes/system/chart-card.tsx
 msgid "Waiting for enough records to display"
 msgstr "ממתין לרשומות מספיקות לתצוגה"
+
+#: src/components/wol/wol-button.tsx
+msgid "Wake on schedule"
+msgstr ""
+
+#: src/components/wol/wol-button.tsx
+msgid "Wake signal sent"
+msgstr ""
+
+#: src/components/wol/wol-button.tsx
+#: src/components/wol/wol-button.tsx
+msgid "Wake-on-LAN"
+msgstr ""
+
+#: src/components/wol/wol-button.tsx
+msgid "Wake-on-LAN settings saved"
+msgstr ""
+
+#. placeholder {0}: system.name
+#: src/components/wol/wol-button.tsx
+msgid "Wake-on-LAN: {0}"
+msgstr ""
 
 #: src/components/routes/settings/general.tsx
 msgid "Want to help improve our translations? Check <0>Crowdin</0> for details."
